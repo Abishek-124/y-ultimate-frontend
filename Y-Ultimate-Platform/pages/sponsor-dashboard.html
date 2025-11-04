@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sponsor Dashboard | Y-Ultimate</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/coach-style.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container-fluid">
+  <a class="navbar-brand fw-bold d-flex align-items-center" href="../index.html">
+  <img src="../css/icons/logo.png" alt="Y-Ultimate logo — youth ultimate coaching" width="60" height="60" class="me-1" loading="lazy" decoding="async" />
+        Y-Ultimate Sponsor
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <div class="text-end">
+          <span class="fw-semibold d-block" id="sponsorName">Sponsor Name</span>
+          <small class="text-muted">Sponsor</small>
+        </div>
+  <img src="../css/icons/coach-profile.png" class="rounded-circle" width="45" height="45" alt="Profile" loading="lazy" decoding="async" />
+  <button class="btn btn-outline-secondary btn-sm ms-3 d-none" id="signOutBtn" onclick="signOut()">Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h2 class="mb-4 dashboard-title">Sponsorship Dashboard</h2>
+    <p class="text-muted mb-4">Track the progress of children you sponsor</p>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+          <div class="card-body text-center">
+            <h6><i class="bi bi-people me-2"></i>Children Sponsored</h6>
+            <h2 class="fw-bold" id="totalSponsored">--</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+          <div class="card-body text-center">
+            <h6><i class="bi bi-graph-up me-2"></i>Avg Attendance</h6>
+            <h2 class="fw-bold" id="avgAttendance">--</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+          <div class="card-body text-center">
+            <h6><i class="bi bi-star me-2"></i>Avg LSAS Score</h6>
+            <h2 class="fw-bold" id="avgLSAS">--</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+          <div class="card-body text-center">
+            <h6><i class="bi bi-award me-2"></i>Total Impact</h6>
+            <h2 class="fw-bold" id="totalImpact">--</h2>
+            <small class="text-muted">Sessions</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overall Progress Charts -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Overall Attendance Trend</h5>
+            <canvas id="attendanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Program Distribution</h5>
+            <canvas id="programChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sponsored Children List -->
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-people me-2"></i>Sponsored Children
+          </h5>
+          <div class="input-group" style="max-width: 300px;">
+            <input type="text" class="form-control" id="searchChild" placeholder="Search children...">
+            <button class="btn btn-outline-secondary" type="button">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Program</th>
+                <th>School</th>
+                <th>Attendance</th>
+                <th>LSAS Avg</th>
+                <th>Progress</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sponsoredChildren">
+              <!-- Children will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Child Detail Modal -->
+  <div class="modal fade" id="childDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="childDetailTitle">Child Progress Report</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="childDetailBody">
+          <!-- Child details will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center py-3 small text-muted">
+    © 2025 Y-Ultimate | Built with 💚 by Team Dark Null
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/sponsor-dashboard.js"></script>
+</body>
+</html>

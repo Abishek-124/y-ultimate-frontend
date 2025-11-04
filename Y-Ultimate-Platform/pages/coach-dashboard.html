@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Dashboard | Y-Ultimate</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/coach-style.css" />
+</head>
+
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg shadow-sm">
+  <div class="container-fluid">
+  <a class="navbar-brand fw-bold d-flex align-items-center" href="coach-dashboard.html">
+  <img src="../css/icons/logo.png" alt="Y-Ultimate logo — youth ultimate coaching" width="60" height="60" class="me-1" loading="lazy" decoding="async">
+      <span class="d-none d-lg-inline">Y-Ultimate Coach</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-3">
+          <a class="position-relative nav-link" href="#" id="notificationDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Notifications">
+            <i class="bi bi-bell fs-5" aria-hidden="true"></i>
+            <span id="notifCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" role="status" aria-live="polite" aria-atomic="true">0</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="notificationDropdown" style="min-width: 330px;">
+            <!-- notifications populated by JS -->
+          </ul>
+        </li>
+
+        <li class="nav-item text-end me-3">
+          <span id="coachNameDisplay" class="fw-semibold d-block">Coach</span>
+          <small id="coachSubDisplay" class="text-muted d-block"></small>
+        </li>
+
+        <li class="nav-item">
+          <img src="../css/icons/coach-profile.png" class="rounded-circle" width="45" height="45" alt="Silhouette of a person throwing a flying disc inside a green circular emblem with Y-Ultimate text beneath; logo-style image conveying energetic sporty tone" loading="lazy" decoding="async" />
+        </li>
+
+        <li class="nav-item ms-3">
+          <button class="btn btn-outline-secondary btn-sm d-none" id="signOutBtn" onclick="signOut()">Sign Out</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  <main class="container py-4">
+    <h2 class="mb-4 dashboard-title">Dashboard Overview</h2>
+
+    <!-- Stat Cards -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+          <div class="card-body">
+            <h6><i class="bi bi-calendar-event me-2"></i>Upcoming Sessions</h6>
+            <h2 id="upcomingSessions" class="fw-bold">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+          <div class="card-body">
+            <h6><i class="bi bi-check-circle me-2"></i>Weekly Attendance</h6>
+            <h2 id="avgAttendance" class="fw-bold">92%</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+          <div class="card-body">
+            <h6><i class="bi bi-people me-2"></i>Children Tracked</h6>
+            <h2 id="childrenTracked" class="fw-bold">0</h2>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card shadow-sm stat-card">
+          <div class="card-body">
+            <h6><i class="bi bi-house-heart me-2"></i>Home Visits</h6>
+            <h2 id="homeVisits" class="fw-bold">0</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mb-4">
+      <h5 class="section-title mb-3">Quick Actions</h5>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="attendance.html" class="btn btn-primary">
+          <i class="bi bi-check2-square me-1"></i> Mark Attendance
+        </a>
+        <a href="assessment.html" class="btn btn-success">
+          <i class="bi bi-clipboard2-check me-1"></i> LSAS Assessment
+        </a>
+        <a href="children-list.html" class="btn btn-secondary">
+          <i class="bi bi-people me-1"></i> View Children
+        </a>
+        <a href="home-visits.html" class="btn btn-info">
+          <i class="bi bi-house-heart me-1"></i> Log Home Visit
+        </a>
+        <a href="reports.html" class="btn btn-warning">
+          <i class="bi bi-bar-chart me-1"></i> View Reports
+        </a>
+      </div>
+    </div>
+
+    <!-- Upcoming Games -->
+    <div class="mb-4">
+      <h5 class="section-title mb-3">Upcoming Games</h5>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Opponent</th>
+                  <th>Location</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="upcomingGames">
+                <!-- populated by js/dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Attendance Trend</h5>
+            <canvas id="attendanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">LSAS Progress</h5>
+            <canvas id="lsasChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Recent Activities</h5>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Activity</th>
+                <th>Child</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentActivities">
+              <!-- recent activities will be populated by js/dashboard.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-3 small text-muted">
+    © 2025 Y-Ultimate | Built with 💚 by Team Dark Null
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
